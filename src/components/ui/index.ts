@@ -47,3 +47,8 @@ export { ColorPicker } from "./ColorPicker";
 export { Slider } from "./Slider";
 export { TextCounter } from "./TextCounter";
 export { CopyButton } from "./CopyButton";
+export { PageHeader } from "./PageHeader";
+export { StatusDot } from "./StatusDot";
+export { TextHighlight } from "./TextHighlight";
+export { Link } from "./Link";
+export { BadgeGroup } from "./BadgeGroup";
