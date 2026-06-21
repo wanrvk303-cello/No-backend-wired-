@@ -36,3 +36,7 @@ export { Rating } from "./Rating";
 export { ProgressBar } from "./ProgressBar";
 export { NumberInput } from "./NumberInput";
 export { CodeInput } from "./CodeInput";
+export { Switch } from "./Switch";
+export { DatePicker } from "./DatePicker";
+export { FileUpload } from "./FileUpload";
+export { SearchInput } from "./SearchInput";
