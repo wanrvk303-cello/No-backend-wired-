@@ -54,3 +54,6 @@ export { BadgeGroup } from "./BadgeGroup";
 export { AvatarUpload } from "./AvatarUpload";
 export { CircularProgress } from "./CircularProgress";
 export { ProgressBar } from "./ProgressBar";
+export { TabsGroup } from "./TabsGroup";
+export { RatingGroup } from "./RatingGroup";
+export { TimePicker } from "./TimePicker";
