@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Header, Footer } from "@/components/layout";
 import { Plane, Clock, MapPin, Users, Star, Globe, Award, Shield, Heart, Leaf } from "lucide-react";
 
@@ -109,10 +110,10 @@ export default function SustainabilityPage() {
             <p className="text-body-lg text-on-surface-variant mb-8">
               Every booking contributes to our carbon offset program.
             </p>
-            <a href="/" className="btn-primary inline-flex items-center gap-2">
+            <Link href="/" className="btn-primary inline-flex items-center gap-2">
               <Plane className="w-4 h-4" />
               Book a Flight
-            </a>
+            </Link>
           </div>
         </div>
       </main>

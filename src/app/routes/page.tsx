@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Header, Footer } from "@/components/layout";
 import { Plane, Clock, MapPin, Users, Star } from "lucide-react";
 
@@ -143,10 +144,10 @@ export default function PopularRoutesPage() {
             <p className="text-body-lg text-on-surface-variant mb-8">
               Search any destination and we&apos;ll find the best flights for you.
             </p>
-            <a href="/" className="btn-primary inline-flex items-center gap-2">
+            <Link href="/" className="btn-primary inline-flex items-center gap-2">
               <Plane className="w-4 h-4" />
               Search All Flights
-            </a>
+            </Link>
           </div>
         </div>
       </main>

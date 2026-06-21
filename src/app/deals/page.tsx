@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Header, Footer } from "@/components/layout";
 import { Plane, Clock, MapPin, Users, Star, Calendar, ArrowRight } from "lucide-react";
 
@@ -131,10 +132,10 @@ export default function DealsPage() {
             <p className="text-body-lg text-on-surface-variant mb-8">
               Subscribe to our newsletter and never miss a deal.
             </p>
-            <a href="/" className="btn-primary inline-flex items-center gap-2">
+            <Link href="/" className="btn-primary inline-flex items-center gap-2">
               <Plane className="w-4 h-4" />
               Search Flights
-            </a>
+            </Link>
           </div>
         </div>
       </main>

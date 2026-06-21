@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Header, Footer } from "@/components/layout";
 import { Globe, Shield, Clock, Award, Users, Plane } from "lucide-react";
 
@@ -80,10 +81,10 @@ export default function FeaturesPage() {
             <p className="text-body-lg text-on-surface-variant mb-8">
               Book your next flight with SkyBook today.
             </p>
-            <a href="/" className="btn-primary inline-flex items-center gap-2">
+            <Link href="/" className="btn-primary inline-flex items-center gap-2">
               <Plane className="w-4 h-4" />
               Search Flights
-            </a>
+            </Link>
           </div>
         </div>
       </main>
