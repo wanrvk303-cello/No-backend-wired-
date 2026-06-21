@@ -43,3 +43,7 @@ export { SearchInput } from "./SearchInput";
 export { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "./Table";
 export { Navbar, NavbarBrand, NavbarContent, NavbarItem } from "./Navbar";
 export { Dropdown, DropdownItem } from "./Dropdown";
+export { ColorPicker } from "./ColorPicker";
+export { Slider } from "./Slider";
+export { TextCounter } from "./TextCounter";
+export { CopyButton } from "./CopyButton";
