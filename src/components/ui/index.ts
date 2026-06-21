@@ -27,3 +27,7 @@ export { Breadcrumb } from "./Breadcrumb";
 export { Accordion, AccordionItem } from "./Accordion";
 export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./Card";
 export { Input, Textarea } from "./Input";
+export { Stepper } from "./Stepper";
+export { Notification } from "./Notification";
+export { AvatarGroup } from "./AvatarGroup";
+export { ButtonGroup, ButtonGroupItem } from "./ButtonGroup";
