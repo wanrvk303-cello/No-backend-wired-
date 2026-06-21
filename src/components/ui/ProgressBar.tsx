@@ -3,58 +3,60 @@
 import { cn } from "@/lib/utils";
 
 interface ProgressBarProps {
-  steps: string[];
-  currentStep: number;
+  value: number;
+  max?: number;
+  variant?: "default" | "success" | "warning" | "error";
+  size?: "sm" | "md" | "lg";
+  showLabel?: boolean;
   className?: string;
 }
 
-export function ProgressBar({ steps, currentStep, className }: ProgressBarProps) {
-  const progress = ((currentStep) / (steps.length - 1)) * 100;
+const variantStyles = {
+  default: "bg-primary-600",
+  success: "bg-green-500",
+  warning: "bg-amber-500",
+  error: "bg-red-500",
+};
+
+const sizeStyles = {
+  sm: "h-1",
+  md: "h-2",
+  lg: "h-3",
+};
+
+export function ProgressBar({
+  value,
+  max = 100,
+  variant = "default",
+  size = "md",
+  showLabel = false,
+  className,
+}: ProgressBarProps) {
+  const percentage = Math.min((value / max) * 100, 100);
 
   return (
     <div className={cn("w-full", className)}>
-      <div className="relative">
-        {/* Progress Bar */}
-        <div className="h-2 bg-surface-container-high rounded-full overflow-hidden">
-          <div
-            className="h-full bg-gradient-to-r from-primary-500 to-primary-600 rounded-full transition-all duration-500"
-            style={{ width: `${progress}%` }}
-          />
+      {showLabel && (
+        <div className="flex justify-between mb-1">
+          <span className="text-caption text-on-surface-variant">Progress</span>
+          <span className="text-caption text-on-surface-variant">
+            {Math.round(percentage)}%
+          </span>
         </div>
-
-        {/* Step Markers */}
-        <div className="absolute top-0 left-0 right-0 h-2 flex items-center">
-          {steps.map((_, index) => {
-            const position = (index / (steps.length - 1)) * 100;
-            const isCompleted = index <= currentStep;
-
-            return (
-              <div
-                key={index}
-                className={cn(
-                  "absolute w-4 h-4 rounded-full border-2 border-white transform -translate-x-1/2 transition-colors",
-                  isCompleted ? "bg-primary-600" : "bg-surface-container-high"
-                )}
-                style={{ left: `${position}%` }}
-              />
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Labels */}
-      <div className="flex justify-between mt-4">
-        {steps.map((step, index) => (
-          <div
-            key={index}
-            className={cn(
-              "text-xs font-display font-medium",
-              index <= currentStep ? "text-primary-600" : "text-on-surface-variant"
-            )}
-          >
-            {step}
-          </div>
-        ))}
+      )}
+      <div
+        className={cn(
+          "w-full bg-surface-container-high rounded-full overflow-hidden",
+          sizeStyles[size]
+        )}
+      >
+        <div
+          className={cn(
+            "h-full rounded-full transition-all duration-500",
+            variantStyles[variant]
+          )}
+          style={{ width: `${percentage}%` }}
+        />
       </div>
     </div>
   );
