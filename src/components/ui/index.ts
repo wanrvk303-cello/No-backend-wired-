@@ -63,3 +63,7 @@ export { StatusIndicator } from "./StatusIndicator";
 export { AvatarStack } from "./AvatarStack";
 export { ButtonIcon } from "./ButtonIcon";
 export { EmptyStateCard } from "./EmptyStateCard";
+export { AvatarBadge } from "./AvatarBadge";
+export { ButtonLink } from "./ButtonLink";
+export { CodeBlock } from "./CodeBlock";
+export { DatePickerRange } from "./DatePickerRange";
