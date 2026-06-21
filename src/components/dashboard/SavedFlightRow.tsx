@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import { Heart } from "lucide-react";
 import { cn, formatPrice } from "@/lib/utils";

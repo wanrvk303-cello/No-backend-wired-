@@ -1,3 +1,5 @@
+"use client";
+
 import { Plane, Clock, ArrowRight } from "lucide-react";
 import { formatPrice, formatDuration, formatTime, formatDate } from "@/lib/utils";
 import type { Flight } from "@/types";
