@@ -31,3 +31,8 @@ export { Stepper } from "./Stepper";
 export { Notification } from "./Notification";
 export { AvatarGroup } from "./AvatarGroup";
 export { ButtonGroup, ButtonGroupItem } from "./ButtonGroup";
+export { StatusBadge } from "./StatusBadge";
+export { Rating } from "./Rating";
+export { ProgressBar } from "./ProgressBar";
+export { NumberInput } from "./NumberInput";
+export { CodeInput } from "./CodeInput";
