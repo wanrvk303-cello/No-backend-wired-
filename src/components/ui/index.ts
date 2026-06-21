@@ -19,3 +19,8 @@ export { FlightPath } from "./FlightPath";
 export { Countdown } from "./Countdown";
 export { Chip } from "./Chip";
 export { StatCard } from "./StatCard";
+export { Timeline } from "./Timeline";
+export { Sidebar } from "./Sidebar";
+export { Tooltip } from "./Tooltip";
+export { Divider } from "./Divider";
+export { Breadcrumb } from "./Breadcrumb";
