@@ -27,8 +27,6 @@ export function useMediaQuery(
     }
 
     const mediaQuery = window.matchMedia(query);
-    setMatches(mediaQuery.matches);
-
     mediaQuery.addEventListener("change", handleChange);
     return () => {
       mediaQuery.removeEventListener("change", handleChange);

@@ -4,11 +4,19 @@ import { useState } from "react";
 import { UseFormRegister, FieldErrors } from "react-hook-form";
 import { CreditCard, Wallet } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { PaymentInfo } from "@/types";
 
 interface PaymentFormProps {
-  register: UseFormRegister<PaymentInfo>;
-  errors: FieldErrors<PaymentInfo>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  register: UseFormRegister<any>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  errors: FieldErrors<any>;
+}
+
+function errorMessage(error: unknown): string | undefined {
+  if (error && typeof error === "object" && "message" in error) {
+    return String((error as { message: unknown }).message);
+  }
+  return undefined;
 }
 
 export function PaymentForm({ register, errors }: PaymentFormProps) {
@@ -65,8 +73,8 @@ export function PaymentForm({ register, errors }: PaymentFormProps) {
               placeholder="0000 0000 0000 0000"
               className="glass-input w-full"
             />
-            {errors.card_number && (
-              <p className="text-error text-xs mt-1">{errors.card_number.message}</p>
+            {errorMessage(errors.card_number) && (
+              <p className="text-error text-xs mt-1">{errorMessage(errors.card_number)}</p>
             )}
           </div>
 
@@ -81,8 +89,8 @@ export function PaymentForm({ register, errors }: PaymentFormProps) {
                 placeholder="MM / YY"
                 className="glass-input w-full"
               />
-              {errors.expiry_date && (
-                <p className="text-error text-xs mt-1">{errors.expiry_date.message}</p>
+              {errorMessage(errors.expiry_date) && (
+                <p className="text-error text-xs mt-1">{errorMessage(errors.expiry_date)}</p>
               )}
             </div>
             <div>
@@ -95,8 +103,8 @@ export function PaymentForm({ register, errors }: PaymentFormProps) {
                 placeholder="***"
                 className="glass-input w-full"
               />
-              {errors.cvv && (
-                <p className="text-error text-xs mt-1">{errors.cvv.message}</p>
+              {errorMessage(errors.cvv) && (
+                <p className="text-error text-xs mt-1">{errorMessage(errors.cvv)}</p>
               )}
             </div>
           </div>
@@ -111,8 +119,8 @@ export function PaymentForm({ register, errors }: PaymentFormProps) {
               placeholder="Full Name as shown on card"
               className="glass-input w-full"
             />
-            {errors.cardholder_name && (
-              <p className="text-error text-xs mt-1">{errors.cardholder_name.message}</p>
+            {errorMessage(errors.cardholder_name) && (
+              <p className="text-error text-xs mt-1">{errorMessage(errors.cardholder_name)}</p>
             )}
           </div>
         </div>

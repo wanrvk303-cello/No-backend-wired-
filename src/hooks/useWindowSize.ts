@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 
 interface UseWindowSize {
   width: number | undefined;
@@ -10,33 +10,44 @@ interface UseWindowSize {
   isDesktop: boolean;
 }
 
+function getWindowSize(): UseWindowSize {
+  if (typeof window === "undefined") {
+    return {
+      width: undefined,
+      height: undefined,
+      isMobile: false,
+      isTablet: false,
+      isDesktop: false,
+    };
+  }
+
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+
+  return {
+    width,
+    height,
+    isMobile: width < 768,
+    isTablet: width >= 768 && width < 1024,
+    isDesktop: width >= 1024,
+  };
+}
+
 export function useWindowSize(): UseWindowSize {
-  const [windowSize, setWindowSize] = useState<UseWindowSize>({
-    width: undefined,
-    height: undefined,
-    isMobile: false,
-    isTablet: false,
-    isDesktop: false,
-  });
-
-  const handleResize = useCallback(() => {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-
-    setWindowSize({
-      width,
-      height,
-      isMobile: width < 768,
-      isTablet: width >= 768 && width < 1024,
-      isDesktop: width >= 1024,
-    });
-  }, []);
+  const [windowSize, setWindowSize] = useState<UseWindowSize>(getWindowSize);
 
   useEffect(() => {
-    handleResize();
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const handleResize = () => {
+      setWindowSize(getWindowSize());
+    };
+
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [handleResize]);
+  }, []);
 
   return windowSize;
 }

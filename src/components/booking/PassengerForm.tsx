@@ -2,12 +2,20 @@
 
 import { UseFormRegister, FieldErrors } from "react-hook-form";
 import { User } from "lucide-react";
-import type { PassengerInfo } from "@/types";
 
 interface PassengerFormProps {
-  register: UseFormRegister<PassengerInfo>;
-  errors: FieldErrors<PassengerInfo>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  register: UseFormRegister<any>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  errors: FieldErrors<any>;
   index?: number;
+}
+
+function errorMessage(error: unknown): string | undefined {
+  if (error && typeof error === "object" && "message" in error) {
+    return String((error as { message: unknown }).message);
+  }
+  return undefined;
 }
 
 export function PassengerForm({ register, errors, index = 0 }: PassengerFormProps) {
@@ -33,8 +41,8 @@ export function PassengerForm({ register, errors, index = 0 }: PassengerFormProp
             placeholder="e.g. Julian"
             className="glass-input w-full"
           />
-          {errors.first_name && (
-            <p className="text-error text-xs mt-1">{errors.first_name.message}</p>
+          {errorMessage(errors.first_name) && (
+            <p className="text-error text-xs mt-1">{errorMessage(errors.first_name)}</p>
           )}
         </div>
 
@@ -48,8 +56,8 @@ export function PassengerForm({ register, errors, index = 0 }: PassengerFormProp
             placeholder="e.g. Sterling"
             className="glass-input w-full"
           />
-          {errors.last_name && (
-            <p className="text-error text-xs mt-1">{errors.last_name.message}</p>
+          {errorMessage(errors.last_name) && (
+            <p className="text-error text-xs mt-1">{errorMessage(errors.last_name)}</p>
           )}
         </div>
 
@@ -64,8 +72,8 @@ export function PassengerForm({ register, errors, index = 0 }: PassengerFormProp
             placeholder="julian.sterling@example.com"
             className="glass-input w-full"
           />
-          {errors.email && (
-            <p className="text-error text-xs mt-1">{errors.email.message}</p>
+          {errorMessage(errors.email) && (
+            <p className="text-error text-xs mt-1">{errorMessage(errors.email)}</p>
           )}
         </div>
 
@@ -79,8 +87,8 @@ export function PassengerForm({ register, errors, index = 0 }: PassengerFormProp
             placeholder="X12345678"
             className="glass-input w-full"
           />
-          {errors.passport_number && (
-            <p className="text-error text-xs mt-1">{errors.passport_number.message}</p>
+          {errorMessage(errors.passport_number) && (
+            <p className="text-error text-xs mt-1">{errorMessage(errors.passport_number)}</p>
           )}
         </div>
 
@@ -96,8 +104,8 @@ export function PassengerForm({ register, errors, index = 0 }: PassengerFormProp
               className="glass-input w-full"
             />
           </div>
-          {errors.date_of_birth && (
-            <p className="text-error text-xs mt-1">{errors.date_of_birth.message}</p>
+          {errorMessage(errors.date_of_birth) && (
+            <p className="text-error text-xs mt-1">{errorMessage(errors.date_of_birth)}</p>
           )}
         </div>
 
@@ -111,8 +119,8 @@ export function PassengerForm({ register, errors, index = 0 }: PassengerFormProp
             placeholder="e.g. United Kingdom"
             className="glass-input w-full"
           />
-          {errors.nationality && (
-            <p className="text-error text-xs mt-1">{errors.nationality.message}</p>
+          {errorMessage(errors.nationality) && (
+            <p className="text-error text-xs mt-1">{errorMessage(errors.nationality)}</p>
           )}
         </div>
       </div>

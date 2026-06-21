@@ -14,7 +14,7 @@ interface UseFormState<T> {
   reset: () => void;
 }
 
-export function useFormState<T extends Record<string, any>>(
+export function useFormState<T extends Record<string, unknown>>(
   initialValues: T,
   validate?: (values: T) => Partial<Record<keyof T, string>>
 ): UseFormState<T> {

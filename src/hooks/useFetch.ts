@@ -11,12 +11,12 @@ interface UseFetchReturn<T> {
   data: T | null;
   isLoading: boolean;
   error: Error | null;
-  execute: (...args: any[]) => Promise<void>;
+  execute: (...args: unknown[]) => Promise<void>;
   reset: () => void;
 }
 
 export function UseFetch<T>(
-  fetchFn: (...args: any[]) => Promise<T>,
+  fetchFn: (...args: unknown[]) => Promise<T>,
   options?: UseFetchOptions<T>
 ): UseFetchReturn<T> {
   const [data, setData] = useState<T | null>(null);
@@ -24,7 +24,7 @@ export function UseFetch<T>(
   const [error, setError] = useState<Error | null>(null);
 
   const execute = useCallback(
-    async (...args: any[]) => {
+    async (...args: unknown[]) => {
       setIsLoading(true);
       setError(null);
 

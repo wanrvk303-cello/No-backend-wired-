@@ -43,7 +43,78 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
     onFilterChange?.(newFilters);
   };
 
-  const FilterContent = () => (
+  return (
+    <>
+      {/* Mobile Filter Button */}
+      <button
+        onClick={() => setMobileOpen(true)}
+        className="md:hidden btn-secondary flex items-center gap-2 mb-4"
+      >
+        <SlidersHorizontal className="w-4 h-4" />
+        Filters
+      </button>
+
+      {/* Desktop Sidebar */}
+      <div className="hidden md:block glass rounded-xl p-5">
+        <h2 className="font-display font-semibold text-lg text-on-surface mb-5">
+          Filters
+        </h2>
+        <FilterContent
+          filters={filters}
+          toggleAirline={toggleAirline}
+          toggleStops={toggleStops}
+          setFilters={setFilters}
+          onFilterChange={onFilterChange}
+        />
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div
+            className="absolute inset-0 bg-black/30"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="absolute right-0 top-0 h-full w-80 glass-raised p-5 overflow-y-auto">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="font-display font-semibold text-lg text-on-surface">
+                Filters
+              </h2>
+              <button
+                onClick={() => setMobileOpen(false)}
+                className="p-2 rounded-full hover:bg-white/40"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <FilterContent
+              filters={filters}
+              toggleAirline={toggleAirline}
+              toggleStops={toggleStops}
+              setFilters={setFilters}
+              onFilterChange={onFilterChange}
+            />
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function FilterContent({
+  filters,
+  toggleAirline,
+  toggleStops,
+  setFilters,
+  onFilterChange,
+}: {
+  filters: FilterState;
+  toggleAirline: (code: string) => void;
+  toggleStops: (stops: number) => void;
+  setFilters: React.Dispatch<React.SetStateAction<FilterState>>;
+  onFilterChange?: (filters: FilterState) => void;
+}) {
+  return (
     <div className="space-y-6">
       {/* Stops */}
       <div>
@@ -143,7 +214,7 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
             onChange={(e) => {
               const newFilters = {
                 ...filters,
-                priceRange: [0, parseInt(e.target.value)],
+                priceRange: [0, parseInt(e.target.value)] as [number, number],
               };
               setFilters(newFilters);
               onFilterChange?.(newFilters);
@@ -157,50 +228,5 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
         </div>
       </div>
     </div>
-  );
-
-  return (
-    <>
-      {/* Mobile Filter Button */}
-      <button
-        onClick={() => setMobileOpen(true)}
-        className="md:hidden btn-secondary flex items-center gap-2 mb-4"
-      >
-        <SlidersHorizontal className="w-4 h-4" />
-        Filters
-      </button>
-
-      {/* Desktop Sidebar */}
-      <div className="hidden md:block glass rounded-xl p-5">
-        <h2 className="font-display font-semibold text-lg text-on-surface mb-5">
-          Filters
-        </h2>
-        <FilterContent />
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden">
-          <div
-            className="absolute inset-0 bg-black/30"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="absolute right-0 top-0 h-full w-80 glass-raised p-5 overflow-y-auto">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="font-display font-semibold text-lg text-on-surface">
-                Filters
-              </h2>
-              <button
-                onClick={() => setMobileOpen(false)}
-                className="p-2 rounded-full hover:bg-white/40"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <FilterContent />
-          </div>
-        </div>
-      )}
-    </>
   );
 }

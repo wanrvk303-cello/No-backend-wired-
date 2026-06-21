@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Header, Footer } from "@/components/layout";
 import { OrderSummary } from "@/components/booking";
 import { formatTime, formatDate, formatDuration } from "@/lib/utils";
-import { Plane, Clock, Luggage, Wifi, Utensils, Seat } from "lucide-react";
+import { Plane, Clock, Luggage, Wifi, Utensils, Armchair } from "lucide-react";
 import type { Flight } from "@/types";
 
 // Mock flight data
@@ -127,7 +127,7 @@ export default function FlightDetailPage({
                     >
                       {amenity.includes("Wi-Fi") && <Wifi className="w-4 h-4 text-secondary-500" />}
                       {amenity.includes("entertainment") && <Plane className="w-4 h-4 text-primary-600" />}
-                      {amenity.includes("seat") && <Seat className="w-4 h-4 text-primary-600" />}
+                      {amenity.includes("seat") && <Armchair className="w-4 h-4 text-primary-600" />}
                       {amenity.includes("dining") && <Utensils className="w-4 h-4 text-primary-600" />}
                       {amenity}
                     </div>

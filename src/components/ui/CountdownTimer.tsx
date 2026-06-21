@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { cn } from "@/lib/utils";
 
 interface CountdownTimerProps {
@@ -14,15 +14,8 @@ export function CountdownTimer({
   onComplete,
   className,
 }: CountdownTimerProps) {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-
-  useEffect(() => {
-    const calculateTimeLeft = () => {
+  const calculateTimeLeft = useMemo(() => {
+    return () => {
       const difference = new Date(targetDate).getTime() - new Date().getTime();
 
       if (difference <= 0) {
@@ -37,15 +30,17 @@ export function CountdownTimer({
         seconds: Math.floor((difference / 1000) % 60),
       };
     };
+  }, [targetDate, onComplete]);
 
-    setTimeLeft(calculateTimeLeft());
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft);
 
+  useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft(calculateTimeLeft());
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [targetDate, onComplete]);
+  }, [calculateTimeLeft]);
 
   return (
     <div className={cn("flex items-center gap-4", className)}>
