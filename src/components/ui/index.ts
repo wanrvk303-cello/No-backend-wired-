@@ -24,3 +24,6 @@ export { Sidebar } from "./Sidebar";
 export { Tooltip } from "./Tooltip";
 export { Divider } from "./Divider";
 export { Breadcrumb } from "./Breadcrumb";
+export { Accordion, AccordionItem } from "./Accordion";
+export { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./Card";
+export { Input, Textarea } from "./Input";
