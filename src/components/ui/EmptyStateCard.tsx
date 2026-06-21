@@ -13,7 +13,7 @@ interface EmptyStateProps {
   className?: string;
 }
 
-export function EmptyState({
+export function EmptyStateCard({
   icon,
   title,
   description,

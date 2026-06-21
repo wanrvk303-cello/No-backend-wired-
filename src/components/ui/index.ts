@@ -58,7 +58,7 @@ export { RatingGroup } from "./RatingGroup";
 export { TimePicker } from "./TimePicker";
 export { AvatarStatus } from "./AvatarStatus";
 export { CountdownTimer } from "./CountdownTimer";
-export { LabeledProgressBar } from "./LabeledProgressBar";
+export { ProgressBar as LabeledProgressBar } from "./LabeledProgressBar";
 export { StatusIndicator } from "./StatusIndicator";
 export { AvatarStack } from "./AvatarStack";
 export { ButtonIcon } from "./ButtonIcon";
@@ -76,6 +76,6 @@ export { CardImage } from "./CardImage";
 export { EmptyStateAction } from "./EmptyStateAction";
 export { FormSection } from "./FormSection";
 export { ButtonDestructive } from "./ButtonDestructive";
-export { CardHeader } from "./CardHeader";
+
 export { EmptyStateDescription } from "./EmptyStateDescription";
 export { FormActions } from "./FormActions";
