@@ -75,3 +75,7 @@ export { ButtonConfirm } from "./ButtonConfirm";
 export { CardImage } from "./CardImage";
 export { EmptyStateAction } from "./EmptyStateAction";
 export { FormSection } from "./FormSection";
+export { ButtonDestructive } from "./ButtonDestructive";
+export { CardHeader } from "./CardHeader";
+export { EmptyStateDescription } from "./EmptyStateDescription";
+export { FormActions } from "./FormActions";
