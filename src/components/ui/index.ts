@@ -40,3 +40,6 @@ export { Switch } from "./Switch";
 export { DatePicker } from "./DatePicker";
 export { FileUpload } from "./FileUpload";
 export { SearchInput } from "./SearchInput";
+export { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "./Table";
+export { Navbar, NavbarBrand, NavbarContent, NavbarItem } from "./Navbar";
+export { Dropdown, DropdownItem } from "./Dropdown";
